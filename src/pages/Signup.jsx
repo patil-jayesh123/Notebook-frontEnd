@@ -13,7 +13,7 @@ const Signup = () => {
     e.preventDefault();
     try {
       const response = await axios.post(
-        "http://127.0.0.1:2000/api/auth/register",
+        "https://note-dacr.onrender.com/api/auth/register",
         { name, email, password }
       );
       console.log(response);

@@ -19,7 +19,7 @@ const ContextProvider = ({ children }) => {
   useEffect(() => {
     const verifyuser = async () => {
       try {
-        const res = await axios.get("http://localhost:2000/api/auth/verify",{
+        const res = await axios.get("https://note-dacr.onrender.com/api/auth/verify",{
           headers:{
             Authorization:`Bearer ${localStorage.getItem("token")}`
           }

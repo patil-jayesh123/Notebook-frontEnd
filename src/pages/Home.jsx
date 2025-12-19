@@ -103,7 +103,7 @@ const Home = () => {
   const editNote = async (id, title, description) => {
     try {
       const response = await axios.put(
-        `http://127.0.0.1:2000/api/note/${id}`,
+        `https://note-dacr.onrender.com/api/note/${id}`,
         { title, description },
         {
           headers: {
