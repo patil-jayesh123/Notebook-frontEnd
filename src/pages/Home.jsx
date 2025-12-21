@@ -32,7 +32,7 @@ const Home = () => {
 
   const fetchNotes = async () => {
     try {
-      const { data } = await axios.get("http://127.0.0.1:2000/api/note", {
+      const { data } = await axios.get("https://note-dacr.onrender.com/api/note", {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
@@ -56,7 +56,7 @@ const Home = () => {
   const addNote = async (title, description) => {
     try {
       const response = await axios.post(
-        "http://127.0.0.1:2000/api/note/add",
+        "https://note-dacr.onrender.com/api/note/add",
         { title, description },
         {
           headers: {
@@ -81,7 +81,7 @@ const Home = () => {
     if (confirm("are you sure you want to delete")) {
       try {
         const response = await axios.delete(
-          `http://127.0.0.1:2000/api/note/${id}`,
+          `https://note-dacr.onrender.com/api/note/${id}`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,
