@@ -178,7 +178,7 @@ const Home = () => {
             </Link>
           </div>
           <img
-            src="https://cdn-icons-png.flaticon.com/512/2922/2922506.png"
+            src="./public/profile.png"
             alt="notes"
             className="mt-8 w-64 opacity-70 mx-auto"
           />
