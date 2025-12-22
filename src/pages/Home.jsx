@@ -178,7 +178,7 @@ const Home = () => {
             </Link>
           </div>
           <img
-            src="./public/profile.png"
+            src="profile.png"
             alt="notes"
             className="mt-8 w-64 opacity-70 mx-auto"
           />
