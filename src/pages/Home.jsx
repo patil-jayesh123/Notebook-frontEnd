@@ -156,7 +156,7 @@ const Home = () => {
       {/* 🔴 CHANGE 2: Conditional rendering based on token */}
       {!token ? (
         // 🔹 Placeholder UI if user is not logged in
-        <div className="flex flex-col items-center justify-center h-[70vh] px-4 text-center">
+        <div className="flex flex-col items-center justify-center h-[85vh] px-4 text-center">
           <h1 className="text-4xl font-bold mb-4 text-teal-600">
             Welcome to NoteApp!
           </h1>
