@@ -1,20 +1,33 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../contex/ContextProvider";
 
 const Navbar = ({ setquery }) => {
   const { user, logout } = useAuth();
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <>
-      <nav className="bg-gray-800 p-4 text-white flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        
-        {/* Logo */}
-        <div className="text-xl font-bold text-center md:text-left">
+    <nav className="bg-gray-800 p-4 text-white">
+      {/* Top Row */}
+      <div className="flex justify-between items-center">
+        <div className="text-xl font-bold">
           <Link to="/">NoteApp</Link>
         </div>
 
-        {/* Search */}
+        <button
+          className="md:hidden text-2xl"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          ☰
+        </button>
+      </div>
+
+      {/* Collapsible Section */}
+      <div
+        className={`flex flex-col gap-4 mt-4 md:flex-row md:items-center md:justify-between md:mt-0 ${
+          isOpen ? "block" : "hidden"
+        } md:flex`}
+      >
         <input
           type="text"
           placeholder="search notes..."
@@ -22,7 +35,6 @@ const Navbar = ({ setquery }) => {
           onChange={(e) => setquery(e.target.value)}
         />
 
-        {/* Auth Buttons */}
         <div className="flex flex-col md:flex-row items-center gap-3">
           {!user ? (
             <>
@@ -41,7 +53,9 @@ const Navbar = ({ setquery }) => {
             </>
           ) : (
             <>
-              <span className="md:mr-4" style={{color:"yellow"}}>User Name :- {user.name}</span>
+              <span className="md:mr-4 text-yellow-400">
+                User Name :- {user.name}
+              </span>
               <button
                 className="bg-red-500 px-4 py-2 rounded w-full md:w-auto"
                 onClick={logout}
@@ -51,8 +65,8 @@ const Navbar = ({ setquery }) => {
             </>
           )}
         </div>
-      </nav>
-    </>
+      </div>
+    </nav>
   );
 };
 

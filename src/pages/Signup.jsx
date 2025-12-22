@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+
 
 const Signup = () => {
   const [name, setName] = useState("");
@@ -21,6 +23,7 @@ const Signup = () => {
         navigate("/login");
       }
     } catch (err) {
+       toast.error("email is already exists");
       console.log(err);
     }
   };
