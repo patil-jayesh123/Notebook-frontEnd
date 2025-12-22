@@ -4,6 +4,7 @@ import NoteModal from "../component/NoteModal";
 import axios from "axios";
 import Notecard from "../component/Notecard";
 import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
 
 const Home = () => {
   const [isModalOpen, setModalOpen] = useState(false);
@@ -163,18 +164,18 @@ const Home = () => {
             Create, edit and manage your notes easily. Please login or signup to get started.
           </p>
           <div className="flex gap-4 justify-center">
-            <a
-              href="/login"
+            <Link
+              to="/login"
               className="bg-blue-500 text-white px-6 py-3 rounded hover:bg-blue-600 transition"
             >
               Login
-            </a>
-            <a
-              href="/register"
+            </Link>
+            <Link
+              to="/register"
               className="bg-green-500 text-white px-6 py-3 rounded hover:bg-green-600 transition"
             >
               Signup
-            </a>
+            </Link>
           </div>
           <img
             src="https://cdn-icons-png.flaticon.com/512/2922/2922506.png"
